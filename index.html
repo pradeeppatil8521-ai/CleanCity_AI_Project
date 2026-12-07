@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanCity AI — Civic Sanitation & Waste Issue Reporting</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">🏙️ <span>CleanCity <strong>AI</strong></span></a>
+      <nav class="nav-links">
+        <a href="#report-section">Report Issue</a>
+        <a href="#tracker-section">Civic Tracker</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <span class="badge">AI Smart Civic Sanitation</span>
+      <h1>Snap &amp; Report Garbage or Overflowing Bins</h1>
+      <p>Upload a photo and tag your location so AI can classify sanitation severity and dispatch municipal cleanup crews faster.</p>
+    </section>
+
+    <section class="workspace-grid">
+      <aside id="report-section" class="panel">
+        <h2>Submit Sanitation Report</h2>
+        <p class="sub" style="margin-bottom:14px;">Attach photo evidence and street location.</p>
+
+        <form id="civic-form" class="stack-form">
+          <div class="form-group">
+            <label for="issue-photo">Upload Photo Evidence</label>
+            <input type="file" id="issue-photo" accept="image/*" />
+            <img id="photo-preview" src="" alt="Preview" hidden style="width:100%; height:130px; object-fit:cover; border-radius:8px; margin-top:6px;" />
+          </div>
+
+          <div class="form-group">
+            <label for="issue-cat">Sanitation Issue Type</label>
+            <select id="issue-cat">
+              <option value="Overflowing Public Dustbin">Overflowing Public Dustbin</option>
+              <option value="Open Garbage Dump">Illegal Open Garbage Dump</option>
+              <option value="Blocked Storm Drain">Clogged / Blocked Storm Drain</option>
+              <option value="Dead Animal / Bio-Waste">Urgent Bio-Waste Cleanup</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="issue-loc">Street / Ward Location</label>
+            <input type="text" id="issue-loc" placeholder="e.g., Near Karve Statue, Kothrud" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Dispatch AI Civic Ticket</button>
+        </form>
+      </aside>
+
+      <div id="tracker-section" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Live Municipal Cleanup Tracker</h2>
+            <p class="sub">Real-time citizen reports classified by AI priority.</p>
+          </div>
+          <span class="pill-count" id="ticket-count">3 Active Tickets</span>
+        </div>
+
+        <div class="ticket-list" id="ticket-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>CleanCity AI &bull; Citizen-Driven Smart Sanitation Reporting</p></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
